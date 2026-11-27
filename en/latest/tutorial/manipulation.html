@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Expression Trees &mdash; Diofant 0.16.0a3.dev98+ga94384d16 documentation</title>
+  <title>Expression Trees &mdash; Diofant 0.16.0a3.dev105+g8daaea417 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=98204864"></script>
+      <script src="../_static/documentation_options.js?v=06b5a8a7"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
@@ -107,9 +107,9 @@ tree.  Let us take the expression</p>
 <span class="go">x  + x⋅y</span>
 </pre></div>
 </div>
-<p>We can see what this expression looks like internally by using <a class="reference external" href="https://docs.python.org/3/library/functions.html#repr" title="(in Python v3.14)"><code class="xref py py-func docutils literal notranslate"><span class="pre">repr()</span></code></a></p>
+<p>We can see what this expression looks like internally by using <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#repr" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">repr()</span></code></a></p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">(</span><span class="n">_</span><span class="p">)</span>
-<span class="go">&quot;Add(Pow(Symbol(&#39;x&#39;), Integer(2)), Mul(Symbol(&#39;x&#39;), Symbol(&#39;y&#39;)))&quot;</span>
+<span class="go">"Add(Pow(Symbol('x'), Integer(2)), Mul(Symbol('x'), Symbol('y')))"</span>
 </pre></div>
 </div>
 <p>The easiest way to tear this apart is to look at a diagram of the
@@ -154,7 +154,7 @@ input integer literal <code class="docutils literal notranslate"><span class="pr
 <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>.  The Diofant class for multiplication is
 <a class="reference internal" href="../modules/core.html#diofant.core.mul.Mul" title="diofant.core.mul.Mul"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mul</span></code></a></p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">y</span><span class="p">)</span>
-<span class="go">&quot;Mul(Symbol(&#39;x&#39;), Symbol(&#39;y&#39;))&quot;</span>
+<span class="go">"Mul(Symbol('x'), Symbol('y'))"</span>
 </pre></div>
 </div>
 <p>Thus, we could have created the same object by writing</p>
@@ -165,7 +165,7 @@ input integer literal <code class="docutils literal notranslate"><span class="pr
 <p>When we write <code class="docutils literal notranslate"><span class="pre">x**2</span></code>, this creates a
 <a class="reference internal" href="../modules/core.html#diofant.core.power.Pow" title="diofant.core.power.Pow"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pow</span></code></a> class instance</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-<span class="go">&quot;Pow(Symbol(&#39;x&#39;), Integer(2))&quot;</span>
+<span class="go">"Pow(Symbol('x'), Integer(2))"</span>
 </pre></div>
 </div>
 <p>We could have created the same object by calling</p>
@@ -192,7 +192,7 @@ which is independent of the order inputted.</p>
 <p>There is no subtraction class.  <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">-</span> <span class="pre">y</span></code> is represented as
 <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+</span> <span class="pre">(-1)*y</span></code></p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span>
-<span class="go">&quot;Add(Symbol(&#39;x&#39;), Mul(Integer(-1), Symbol(&#39;y&#39;)))&quot;</span>
+<span class="go">"Add(Symbol('x'), Mul(Integer(-1), Symbol('y')))"</span>
 </pre></div>
 </div>
 <div class="graphviz"><object data="../_images/graphviz-98b706a6bfe64093cc913fe21d1ffb4d732bedd9.svg" type="image/svg+xml" class="graphviz">
@@ -224,7 +224,7 @@ which is independent of the order inputted.</p>
 }</p></object></div>
 <p>Similarly to subtraction, there is no division class</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="o">/</span><span class="n">y</span><span class="p">)</span>
-<span class="go">&quot;Mul(Symbol(&#39;x&#39;), Pow(Symbol(&#39;y&#39;), Integer(-1)))&quot;</span>
+<span class="go">"Mul(Symbol('x'), Pow(Symbol('y'), Integer(-1)))"</span>
 </pre></div>
 </div>
 <div class="graphviz"><object data="../_images/graphviz-6c31a3a4197af939931e10d109157f0051ca875b.svg" type="image/svg+xml" class="graphviz">
@@ -259,7 +259,7 @@ which is independent of the order inputted.</p>
 example, we might expect to see <code class="docutils literal notranslate"><span class="pre">Mul(x,</span> <span class="pre">Pow(Integer(2),</span> <span class="pre">-1))</span></code>.  But
 instead, we have</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">repr</span><span class="p">(</span><span class="n">x</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
-<span class="go">&quot;Mul(Rational(1, 2), Symbol(&#39;x&#39;))&quot;</span>
+<span class="go">"Mul(Rational(1, 2), Symbol('x'))"</span>
 </pre></div>
 </div>
 <p>Rational numbers are always combined into a single term in a
@@ -276,20 +276,20 @@ attribute</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span>
 <span class="go">x⋅y + 2</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">expr</span><span class="o">.</span><span class="n">func</span>
-<span class="go">&lt;class &#39;diofant.core.add.Add&#39;&gt;</span>
+<span class="go">&lt;class 'diofant.core.add.Add'&gt;</span>
 </pre></div>
 </div>
 <p>The class of an object need not be the same as the one used to create it</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Add</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
 <span class="go">2⋅x</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span><span class="o">.</span><span class="n">func</span>
-<span class="go">&lt;class &#39;diofant.core.mul.Mul&#39;&gt;</span>
+<span class="go">&lt;class 'diofant.core.mul.Mul'&gt;</span>
 </pre></div>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Diofant classes heavy use of the <a class="reference external" href="https://docs.python.org/3/reference/datamodel.html#object.__new__" title="(in Python v3.14)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__new__()</span></code></a> class
-constructor, which, unlike <a class="reference external" href="https://docs.python.org/3/reference/datamodel.html#object.__init__" title="(in Python v3.14)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__init__()</span></code></a>, allows a
+<p>Diofant classes heavy use of the <a class="reference external" href="https://docs.python.org/3/reference/datamodel.html#object.__new__" title="(in Python v3.15)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__new__()</span></code></a> class
+constructor, which, unlike <a class="reference external" href="https://docs.python.org/3/reference/datamodel.html#object.__init__" title="(in Python v3.15)"><code class="xref py py-meth docutils literal notranslate"><span class="pre">__init__()</span></code></a>, allows a
 different class to be returned from the constructor.</p>
 </div>
 <p>The children of a node in the tree are held in the

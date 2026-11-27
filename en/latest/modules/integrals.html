@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Integrals &mdash; Diofant 0.16.0a3.dev98+ga94384d16 documentation</title>
+  <title>Integrals &mdash; Diofant 0.16.0a3.dev105+g8daaea417 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=98204864"></script>
+      <script src="../_static/documentation_options.js?v=06b5a8a7"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>window.MathJax = {"CommonHTML": {"linebreaks": {"automatic": true}}, "HTML-CSS": {"linebreaks": {"automatic": true}}, "SVG": {"linebreaks": {"automatic": true}}}</script>
@@ -289,7 +289,7 @@ regardless of the diofant assumption on <span class="math notranslate nohighligh
 <p>For a description of possible hints, refer to the docstring of
 <a class="reference internal" href="#diofant.integrals.transforms.IntegralTransform.doit" title="diofant.integrals.transforms.IntegralTransform.doit"><code class="xref py py-func docutils literal notranslate"><span class="pre">diofant.integrals.transforms.IntegralTransform.doit()</span></code></a>.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">diofant.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">s</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Symbol</span><span class="p">(</span><span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Symbol</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">positive</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">inverse_laplace_transform</span><span class="p">(</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">a</span><span class="o">*</span><span class="n">s</span><span class="p">)</span><span class="o">/</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
 <span class="go">Heaviside(-a + t)</span>
 </pre></div>
@@ -654,16 +654,16 @@ It defaults to None.</p>
 </div>
 <p>Note that <code class="docutils literal notranslate"><span class="pre">integrate(x)</span></code> syntax is meant only for convenience
 in interactive sessions and should be avoided in library code.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">integrate</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">a</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">))</span>  <span class="c1"># same as conds=&#39;piecewise&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">integrate</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">a</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">))</span>  <span class="c1"># same as conds='piecewise'</span>
 <span class="go">Piecewise((gamma(a + 1), -re(a) &lt; 1),</span>
 <span class="go">    (Integral(E**(-x)*x**a, (x, 0, oo)), true))</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">integrate</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">a</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">),</span> <span class="n">conds</span><span class="o">=</span><span class="s1">&#39;none&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">integrate</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">a</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">),</span> <span class="n">conds</span><span class="o">=</span><span class="s1">'none'</span><span class="p">)</span>
 <span class="go">gamma(a + 1)</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">integrate</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">a</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">),</span> <span class="n">conds</span><span class="o">=</span><span class="s1">&#39;separate&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">integrate</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="n">a</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">oo</span><span class="p">),</span> <span class="n">conds</span><span class="o">=</span><span class="s1">'separate'</span><span class="p">)</span>
 <span class="go">(gamma(a + 1), -re(a) &lt; 1)</span>
 </pre></div>
 </div>
@@ -755,11 +755,11 @@ dx g   dx /__,   /__,
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ratint_logpart</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
-<span class="go">[(Poly(x + 3*_t/2 + 1/2, x, domain=&#39;QQ[_t]&#39;),</span>
-<span class="go">  Poly(3*_t**2 + 1, _t, domain=&#39;ZZ&#39;))]</span>
+<span class="go">[(Poly(x + 3*_t/2 + 1/2, x, domain='QQ[_t]'),</span>
+<span class="go">  Poly(3*_t**2 + 1, _t, domain='ZZ'))]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ratint_logpart</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">x</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="n">x</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
-<span class="go">[(Poly(x - 3*_t/8 - 1/2, x, domain=&#39;QQ[_t]&#39;),</span>
-<span class="go">  Poly(_t**2 - 16, _t, domain=&#39;ZZ&#39;))]</span>
+<span class="go">[(Poly(x - 3*_t/8 - 1/2, x, domain='QQ[_t]'),</span>
+<span class="go">  Poly(_t**2 - 16, _t, domain='ZZ'))]</span>
 </pre></div>
 </div>
 <div class="admonition seealso">
@@ -936,27 +936,27 @@ rectangle.</p>
 regions, bounded by [3, 5] and [5, 7].</p>
 <p>The left-hand rule uses function evaluations at the left of each
 interval:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;left&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">)</span>
 <span class="go">2*sin(5) + 2*sin(3)</span>
 </pre></div>
 </div>
 <p>The midpoint rule uses evaluations at the center of each interval:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;midpoint&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'midpoint'</span><span class="p">)</span>
 <span class="go">2*sin(4) + 2*sin(6)</span>
 </pre></div>
 </div>
 <p>The right-hand rule uses function evaluations at the right of each
 interval:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;right&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">)</span>
 <span class="go">2*sin(5) + 2*sin(7)</span>
 </pre></div>
 </div>
 <p>The trapezoid rule uses function evaluations on both sides of the
 intervals. This is equivalent to taking the average of the left and
 right hand rule results:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;trapezoid&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'trapezoid'</span><span class="p">)</span>
 <span class="go">2*sin(5) + sin(3) + sin(7)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;left&#39;</span><span class="p">)</span> <span class="o">+</span> <span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;right&#39;</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span> <span class="o">==</span> <span class="n">_</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">)</span> <span class="o">+</span> <span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s1">'right'</span><span class="p">))</span><span class="o">/</span><span class="mi">2</span> <span class="o">==</span> <span class="n">_</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -974,9 +974,9 @@ by using the midpoint or right-hand method:</p>
 </div>
 <p>The left- or trapezoid method will encounter the discontinuity and
 return oo:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;left&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">'left'</span><span class="p">)</span>
 <span class="go">oo</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">&#39;trapezoid&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">e</span><span class="o">.</span><span class="n">as_sum</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s1">'trapezoid'</span><span class="p">)</span>
 <span class="go">oo</span>
 </pre></div>
 </div>

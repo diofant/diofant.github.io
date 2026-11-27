@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Printing &mdash; Diofant 0.16.0a3.dev98+ga94384d16 documentation</title>
+  <title>Printing &mdash; Diofant 0.16.0a3.dev105+g8daaea417 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=98204864"></script>
+      <script src="../_static/documentation_options.js?v=06b5a8a7"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>window.MathJax = {"CommonHTML": {"linebreaks": {"automatic": true}}, "HTML-CSS": {"linebreaks": {"automatic": true}}, "SVG": {"linebreaks": {"automatic": true}}}</script>
@@ -251,16 +251,16 @@ that is when no appropriate print method was found for an expression.</p>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">CustomStrPrinter</span><span class="p">(</span><span class="n">StrPrinter</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">_print_Derivative</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">expr</span><span class="p">):</span>  <span class="c1"># noqa: N802</span>
-<span class="gp">... </span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">func</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;&#39;&quot;</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+<span class="gp">... </span>        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">func</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"'"</span><span class="o">*</span><span class="nb">len</span><span class="p">(</span><span class="n">expr</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">mystr</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
 <span class="gp">... </span>    <span class="k">return</span> <span class="n">CustomStrPrinter</span><span class="p">()</span><span class="o">.</span><span class="n">doprint</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">mystr</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">diff</span><span class="p">((</span><span class="n">t</span><span class="p">,</span> <span class="mi">2</span><span class="p">))))</span>
-<span class="go">f&#39;&#39;</span>
+<span class="go">f''</span>
 </pre></div>
 </div>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.printer.Printer.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#diofant.printing.printer.Printer.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#diofant.printing.printer.Printer.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -349,7 +349,7 @@ to strings of C code).</p>
 <p>Usage:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ccode</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">pow(sin(x), 2) + pow(cos(x), 2)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ccode</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">&#39;result&#39;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ccode</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span> <span class="o">+</span> <span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">'result'</span><span class="p">))</span>
 <span class="go">result = 2*x + cos(x);</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ccode</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)))</span>
 <span class="go">fabs(pow(x, 2))</span>
@@ -361,7 +361,7 @@ to strings of C code).</p>
 <dd><p>A printer to convert python expressions to strings of c code.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.ccode.CCodePrinter.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_ccode'</span></span><a class="headerlink" href="#diofant.printing.ccode.CCodePrinter.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_ccode'</span></span><a class="headerlink" href="#diofant.printing.ccode.CCodePrinter.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -409,30 +409,30 @@ responsible to provide values for the indices in the code.
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ccode</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="go">&#39;8*sqrt(2)*pow(x, 7.0L/2.0L)&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">ccode</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">&#39;s&#39;</span><span class="p">)</span>
-<span class="go">&#39;s = sin(x);&#39;</span>
+<span class="go">'8*sqrt(2)*pow(x, 7.0L/2.0L)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ccode</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">'s'</span><span class="p">)</span>
+<span class="go">'s = sin(x);'</span>
 </pre></div>
 </div>
 <p>Simple custom printing can be defined for certain types by passing a
 dictionary of {“type” : “function”} to the <code class="docutils literal notranslate"><span class="pre">user_functions</span></code> kwarg.
 Alternatively, the dictionary value can be a list of tuples i.e.
 [(argument_test, cfunction_string)].</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">custom_functions</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;ceiling&#39;</span><span class="p">:</span> <span class="s1">&#39;CEIL&#39;</span><span class="p">,</span>
-<span class="gp">... </span>                    <span class="s1">&#39;Abs&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="ow">not</span> <span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s1">&#39;fabs&#39;</span><span class="p">),</span>
-<span class="gp">... </span>                            <span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s1">&#39;ABS&#39;</span><span class="p">)],</span>
-<span class="gp">... </span>                    <span class="s1">&#39;func&#39;</span><span class="p">:</span> <span class="s1">&#39;f&#39;</span><span class="p">}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s1">&#39;func&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">custom_functions</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'ceiling'</span><span class="p">:</span> <span class="s1">'CEIL'</span><span class="p">,</span>
+<span class="gp">... </span>                    <span class="s1">'Abs'</span><span class="p">:</span> <span class="p">[(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="ow">not</span> <span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s1">'fabs'</span><span class="p">),</span>
+<span class="gp">... </span>                            <span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s1">'ABS'</span><span class="p">)],</span>
+<span class="gp">... </span>                    <span class="s1">'func'</span><span class="p">:</span> <span class="s1">'f'</span><span class="p">}</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">func</span> <span class="o">=</span> <span class="n">Function</span><span class="p">(</span><span class="s1">'func'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ccode</span><span class="p">(</span><span class="n">func</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">ceiling</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span> <span class="n">user_functions</span><span class="o">=</span><span class="n">custom_functions</span><span class="p">)</span>
-<span class="go">&#39;f(fabs(x) + CEIL(x))&#39;</span>
+<span class="go">'f(fabs(x) + CEIL(x))'</span>
 </pre></div>
 </div>
 <p>or if the C-function takes a subset of the original arguments:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">ccode</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">x</span> <span class="o">+</span> <span class="mi">3</span><span class="o">**</span><span class="n">x</span><span class="p">,</span>
-<span class="gp">... </span>      <span class="n">user_functions</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;Pow&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="k">lambda</span> <span class="n">b</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span>
-<span class="gp">... </span>                               <span class="k">lambda</span> <span class="n">b</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;exp2(</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">)&#39;</span><span class="p">),</span>
-<span class="gp">... </span>                              <span class="p">(</span><span class="k">lambda</span> <span class="n">b</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">&#39;pow&#39;</span><span class="p">)]})</span>
-<span class="go">&#39;exp2(x) + pow(3, x)&#39;</span>
+<span class="gp">... </span>      <span class="n">user_functions</span><span class="o">=</span><span class="p">{</span><span class="s1">'Pow'</span><span class="p">:</span> <span class="p">[(</span><span class="k">lambda</span> <span class="n">b</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">2</span><span class="p">,</span>
+<span class="gp">... </span>                               <span class="k">lambda</span> <span class="n">b</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'exp2(</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s1">)'</span><span class="p">),</span>
+<span class="gp">... </span>                              <span class="p">(</span><span class="k">lambda</span> <span class="n">b</span><span class="p">,</span> <span class="n">e</span><span class="p">:</span> <span class="n">b</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'pow'</span><span class="p">)]})</span>
+<span class="go">'exp2(x) + pow(3, x)'</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">Piecewise</span></code> expressions are converted into conditionals. If an
@@ -456,20 +456,20 @@ anything.</p>
 <code class="docutils literal notranslate"><span class="pre">contract=False</span></code> will just print the assignment expression that should be
 looped over:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">len_y</span> <span class="o">=</span> <span class="mi">5</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Dy</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">&#39;Dy&#39;</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">Idx</span><span class="p">(</span><span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="n">len_y</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">'t'</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Dy</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">'Dy'</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">Idx</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">len_y</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">e</span> <span class="o">=</span> <span class="n">Eq</span><span class="p">(</span><span class="n">Dy</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">/</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ccode</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">rhs</span><span class="p">,</span> <span class="n">assign_to</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">lhs</span><span class="p">,</span> <span class="n">contract</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">&#39;Dy[i] = (y[i + 1] - y[i])/(t[i + 1] - t[i]);&#39;</span>
+<span class="go">'Dy[i] = (y[i + 1] - y[i])/(t[i + 1] - t[i]);'</span>
 </pre></div>
 </div>
 <p>Matrices are also supported, but a <code class="docutils literal notranslate"><span class="pre">MatrixSymbol</span></code> of the same dimensions
 must be provided to <code class="docutils literal notranslate"><span class="pre">assign_to</span></code>. Note that any expression that can be
 generated normally can also exist inside a Matrix:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">mat</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">([</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">Piecewise</span><span class="p">((</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="kc">True</span><span class="p">)),</span> <span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">MatrixSymbol</span><span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">MatrixSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">ccode</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="n">A</span><span class="p">))</span>
 <span class="go">A[0] = pow(x, 2);</span>
 <span class="go">if (x &gt; 0) {</span>
@@ -529,20 +529,20 @@ more features are added.</p></li>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="go">&#39;      8*sqrt(2.0d0)*x**(7.0d0/2.0d0)&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">&#39;s&#39;</span><span class="p">)</span>
-<span class="go">&#39;      s = sin(x)&#39;</span>
+<span class="go">'      8*sqrt(2.0d0)*x**(7.0d0/2.0d0)'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">'s'</span><span class="p">)</span>
+<span class="go">'      s = sin(x)'</span>
 </pre></div>
 </div>
 <p>Custom printing can be defined for certain types by passing a dictionary of
 “type” : “function” to the <code class="docutils literal notranslate"><span class="pre">user_functions</span></code> kwarg. Alternatively, the
 dictionary value can be a list of tuples i.e. [(argument_test,
 cfunction_string)].</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">custom_functions</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;ceiling&#39;</span><span class="p">:</span> <span class="s1">&#39;CEIL&#39;</span><span class="p">,</span>
-<span class="gp">... </span>                    <span class="s1">&#39;floor&#39;</span><span class="p">:</span> <span class="p">[(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="ow">not</span> <span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s1">&#39;FLOOR1&#39;</span><span class="p">),</span>
-<span class="gp">... </span>                              <span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s1">&#39;FLOOR2&#39;</span><span class="p">)]}</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">custom_functions</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'ceiling'</span><span class="p">:</span> <span class="s1">'CEIL'</span><span class="p">,</span>
+<span class="gp">... </span>                    <span class="s1">'floor'</span><span class="p">:</span> <span class="p">[(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="ow">not</span> <span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s1">'FLOOR1'</span><span class="p">),</span>
+<span class="gp">... </span>                              <span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">is_integer</span><span class="p">,</span> <span class="s1">'FLOOR2'</span><span class="p">)]}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">(</span><span class="n">floor</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">+</span> <span class="n">ceiling</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">user_functions</span><span class="o">=</span><span class="n">custom_functions</span><span class="p">)</span>
-<span class="go">&#39;      CEIL(x) + FLOOR1(x)&#39;</span>
+<span class="go">'      CEIL(x) + FLOOR1(x)'</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">Piecewise</span></code> expressions are converted into conditionals. If an
@@ -565,20 +565,20 @@ anything.</p>
 <code class="docutils literal notranslate"><span class="pre">contract=False</span></code> will just print the assignment expression that should be
 looped over:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">len_y</span> <span class="o">=</span> <span class="mi">5</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">&#39;y&#39;</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">&#39;t&#39;</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Dy</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">&#39;Dy&#39;</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">Idx</span><span class="p">(</span><span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="n">len_y</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">y</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">t</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">'t'</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Dy</span> <span class="o">=</span> <span class="n">IndexedBase</span><span class="p">(</span><span class="s1">'Dy'</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">[</span><span class="n">len_y</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">Idx</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">len_y</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">e</span> <span class="o">=</span> <span class="n">Eq</span><span class="p">(</span><span class="n">Dy</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">/</span><span class="p">(</span><span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">t</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">rhs</span><span class="p">,</span> <span class="n">assign_to</span><span class="o">=</span><span class="n">e</span><span class="o">.</span><span class="n">lhs</span><span class="p">,</span> <span class="n">contract</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">&#39;      Dy(i) = (y(i + 1) - y(i))/(t(i + 1) - t(i))&#39;</span>
+<span class="go">'      Dy(i) = (y(i + 1) - y(i))/(t(i + 1) - t(i))'</span>
 </pre></div>
 </div>
 <p>Matrices are also supported, but a <code class="docutils literal notranslate"><span class="pre">MatrixSymbol</span></code> of the same dimensions
 must be provided to <code class="docutils literal notranslate"><span class="pre">assign_to</span></code>. Note that any expression that can be
 generated normally can also exist inside a Matrix:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">mat</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">([</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">Piecewise</span><span class="p">((</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="kc">True</span><span class="p">)),</span> <span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">MatrixSymbol</span><span class="p">(</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">A</span> <span class="o">=</span> <span class="n">MatrixSymbol</span><span class="p">(</span><span class="s1">'A'</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fcode</span><span class="p">(</span><span class="n">mat</span><span class="p">,</span> <span class="n">A</span><span class="p">))</span>
 <span class="go">      A(1, 1) = x**2</span>
 <span class="go">         if (x &gt; 0) then</span>
@@ -597,7 +597,7 @@ generated normally can also exist inside a Matrix:</p>
 <dd><p>A printer to convert diofant expressions to strings of Fortran code.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.fcode.FCodePrinter.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_fcode'</span></span><a class="headerlink" href="#diofant.printing.fcode.FCodePrinter.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_fcode'</span></span><a class="headerlink" href="#diofant.printing.fcode.FCodePrinter.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -610,9 +610,9 @@ generated normally can also exist inside a Matrix:</p>
 
 <p>Two basic examples:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">(</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span>
-<span class="go">&#39;      sqrt(-x**2 + 1)&#39;</span>
+<span class="go">'      sqrt(-x**2 + 1)'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">((</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span><span class="o">*</span><span class="n">I</span><span class="p">)</span><span class="o">/</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">conjugate</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
-<span class="go">&#39;      (cmplx(3,4))/(-conjg(x) + 1)&#39;</span>
+<span class="go">'      (cmplx(3,4))/(-conjg(x) + 1)'</span>
 </pre></div>
 </div>
 <p>An example where line wrapping is required:</p>
@@ -626,7 +626,7 @@ generated normally can also exist inside a Matrix:</p>
 </div>
 <p>In case of line wrapping, it is handy to include the assignment so that lines
 are wrapped properly when the assignment part is added.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fcode</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">&#39;var&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fcode</span><span class="p">(</span><span class="n">expr</span><span class="p">,</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">'var'</span><span class="p">))</span>
 <span class="go">      var = -715.0d0/65536.0d0*x**18 - 429.0d0/32768.0d0*x**16 - 33.0d0/</span>
 <span class="go">     @ 2048.0d0*x**14 - 21.0d0/1024.0d0*x**12 - 7.0d0/256.0d0*x**10 -</span>
 <span class="go">     @ 5.0d0/128.0d0*x**8 - 1.0d0/16.0d0*x**6 - 1.0d0/8.0d0*x**4 - 1.0d0</span>
@@ -634,7 +634,7 @@ are wrapped properly when the assignment part is added.</p>
 </pre></div>
 </div>
 <p>For piecewise functions, the <code class="docutils literal notranslate"><span class="pre">assign_to</span></code> option is mandatory:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fcode</span><span class="p">(</span><span class="n">Piecewise</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="kc">True</span><span class="p">)),</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">&#39;var&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fcode</span><span class="p">(</span><span class="n">Piecewise</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="kc">True</span><span class="p">)),</span> <span class="n">assign_to</span><span class="o">=</span><span class="s1">'var'</span><span class="p">))</span>
 <span class="go">      if (x &lt; 1) then</span>
 <span class="go">        var = x</span>
 <span class="go">      else</span>
@@ -652,9 +652,9 @@ the kwarg <code class="docutils literal notranslate"><span class="pre">standard=
 </div>
 <p>Loops are generated if there are Indexed objects in the expression. This
 also requires use of the assign_to option.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="n">IndexedBase</span><span class="p">,</span> <span class="p">[</span><span class="s1">&#39;A&#39;</span><span class="p">,</span> <span class="s1">&#39;B&#39;</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">Symbol</span><span class="p">(</span><span class="s1">&#39;m&#39;</span><span class="p">,</span> <span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">Idx</span><span class="p">(</span><span class="s1">&#39;i&#39;</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">A</span><span class="p">,</span> <span class="n">B</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="n">IndexedBase</span><span class="p">,</span> <span class="p">[</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">m</span> <span class="o">=</span> <span class="n">Symbol</span><span class="p">(</span><span class="s1">'m'</span><span class="p">,</span> <span class="n">integer</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">i</span> <span class="o">=</span> <span class="n">Idx</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="n">m</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fcode</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">B</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">assign_to</span><span class="o">=</span><span class="n">A</span><span class="p">[</span><span class="n">i</span><span class="p">]))</span>
 <span class="go">    do i = 1, m</span>
 <span class="go">        A(i) = 2*B(i)</span>
@@ -689,7 +689,7 @@ function.</p>
 </div>
 <p>When some functions are not part of the Fortran standard, it might be desirable
 to introduce the names of user-defined functions in the Fortran expression.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fcode</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">gamma</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">user_functions</span><span class="o">=</span><span class="p">{</span><span class="s1">&#39;gamma&#39;</span><span class="p">:</span> <span class="s1">&#39;mygamma&#39;</span><span class="p">}))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">fcode</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">gamma</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">user_functions</span><span class="o">=</span><span class="p">{</span><span class="s1">'gamma'</span><span class="p">:</span> <span class="s1">'mygamma'</span><span class="p">}))</span>
 <span class="go">      -mygamma(x)**2 + 1</span>
 </pre></div>
 </div>
@@ -708,11 +708,11 @@ return value is a three-tuple containing: (i) a set of number symbols that must
 be defined as ‘Fortran parameters’, (ii) a list functions that cannot be
 translated in pure Fortran and (iii) a string of Fortran code. A few examples:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">gamma</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">human</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">(set(), {gamma(x)}, &#39;      -gamma(x)**2 + 1&#39;)</span>
+<span class="go">(set(), {gamma(x)}, '      -gamma(x)**2 + 1')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">human</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">(set(), set(), &#39;      -sin(x)**2 + 1&#39;)</span>
+<span class="go">(set(), set(), '      -sin(x)**2 + 1')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fcode</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">pi</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">human</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">({(pi, &#39;3.14159265358979d0&#39;)}, set(), &#39;      x - pi**2&#39;)</span>
+<span class="go">({(pi, '3.14159265358979d0')}, set(), '      x - pi**2')</span>
 </pre></div>
 </div>
 </section>
@@ -725,7 +725,7 @@ translated in pure Fortran and (iii) a string of Fortran code. A few examples:</
 strings of the Wolfram’s Mathematica code.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.mathematica.MCodePrinter.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_mcode'</span></span><a class="headerlink" href="#diofant.printing.mathematica.MCodePrinter.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_mcode'</span></span><a class="headerlink" href="#diofant.printing.mathematica.MCodePrinter.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -736,7 +736,7 @@ strings of the Wolfram’s Mathematica code.</p>
 <dd><p>Converts an expr to a string of the Wolfram Mathematica code</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">mathematica_code</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">removeO</span><span class="p">())</span>
-<span class="go">&#39;(1/120)*x^5 - 1/6*x^3 + x&#39;</span>
+<span class="go">'(1/120)*x^5 - 1/6*x^3 + x'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -753,7 +753,7 @@ strings of the Wolfram’s Mathematica code.</p>
 lambdify.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.lambdarepr.LambdaPrinter.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_diofantstr'</span></span><a class="headerlink" href="#diofant.printing.lambdarepr.LambdaPrinter.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_diofantstr'</span></span><a class="headerlink" href="#diofant.printing.lambdarepr.LambdaPrinter.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -782,7 +782,7 @@ The argument must be an iterable if specified.</p>
 <dd><p>LaTex printer.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.latex.LatexPrinter.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_latex'</span></span><a class="headerlink" href="#diofant.printing.latex.LatexPrinter.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_latex'</span></span><a class="headerlink" href="#diofant.printing.latex.LatexPrinter.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -801,7 +801,7 @@ The argument must be an iterable if specified.</p>
 <p>Not using a print statement for printing, results in double backslashes for
 latex commands since that’s the way Python escapes backslashes in strings.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">tau</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="go">&#39;8 \\sqrt{2} \\tau^{\\frac{7}{2}}&#39;</span>
+<span class="go">'8 \\sqrt{2} \\tau^{\\frac{7}{2}}'</span>
 </pre></div>
 </div>
 <p>order: Any of the supported monomial orderings (currently “lex”, “grlex”, or
@@ -816,24 +816,24 @@ If ‘mode’ is set to ‘equation’ or ‘equation*’, the resulting code wi
 enclosed in the ‘equation’ or ‘equation*’ environment (remember to import
 ‘amsmath’ for ‘equation*’), unless the ‘itex’ option is set. In the latter
 case, the <code class="docutils literal notranslate"><span class="pre">$$</span> <span class="pre">$$</span></code> syntax is used.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;plain&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'plain'</span><span class="p">))</span>
 <span class="go">8 \sqrt{2} \mu^{\frac{7}{2}}</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">tau</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;inline&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">tau</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'inline'</span><span class="p">))</span>
 <span class="go">$8 \sqrt{2} \tau^{7 / 2}$</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;equation*&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'equation*'</span><span class="p">))</span>
 <span class="go">\begin{equation*}8 \sqrt{2} \mu^{\frac{7}{2}}\end{equation*}</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;equation&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'equation'</span><span class="p">))</span>
 <span class="go">\begin{equation}8 \sqrt{2} \mu^{\frac{7}{2}}\end{equation}</span>
 </pre></div>
 </div>
 <p>itex: Specifies if itex-specific syntax is used, including emitting <code class="docutils literal notranslate"><span class="pre">$$</span> <span class="pre">$$</span></code>.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;equation&#39;</span><span class="p">,</span> <span class="n">itex</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="p">)</span><span class="o">**</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'equation'</span><span class="p">,</span> <span class="n">itex</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <span class="go">$$8 \sqrt{2} \mu^{\frac{7}{2}}$$</span>
 </pre></div>
 </div>
@@ -870,7 +870,7 @@ The default value is 2.</p>
 </div>
 <p>mul_symbol: The symbol to use for multiplication. Can be one of None,
 “ldot”, “dot”, or “times”.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">tau</span><span class="p">)</span><span class="o">**</span><span class="n">sin</span><span class="p">(</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">mul_symbol</span><span class="o">=</span><span class="s1">&#39;times&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">((</span><span class="mi">2</span><span class="o">*</span><span class="n">tau</span><span class="p">)</span><span class="o">**</span><span class="n">sin</span><span class="p">(</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">mul_symbol</span><span class="o">=</span><span class="s1">'times'</span><span class="p">))</span>
 <span class="go">\left(2 \times \tau\right)^{\sin{\left (\frac{7}{2} \right )}}</span>
 </pre></div>
 </div>
@@ -878,9 +878,9 @@ The default value is 2.</p>
 of “abbreviated”, “full”, or “power”. Defaults to “abbreviated”.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">asin</span><span class="p">(</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">))))</span>
 <span class="go">\operatorname{asin}{\left (\frac{7}{2} \right )}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">asin</span><span class="p">(</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">inv_trig_style</span><span class="o">=</span><span class="s1">&#39;full&#39;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">asin</span><span class="p">(</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">inv_trig_style</span><span class="o">=</span><span class="s1">'full'</span><span class="p">))</span>
 <span class="go">\arcsin{\left (\frac{7}{2} \right )}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">asin</span><span class="p">(</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">inv_trig_style</span><span class="o">=</span><span class="s1">&#39;power&#39;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">asin</span><span class="p">(</span><span class="n">Rational</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">2</span><span class="p">)),</span> <span class="n">inv_trig_style</span><span class="o">=</span><span class="s1">'power'</span><span class="p">))</span>
 <span class="go">\sin^{-1}{\left (\frac{7}{2} \right )}</span>
 </pre></div>
 </div>
@@ -891,25 +891,25 @@ matrices of no more than 10 columns, and “array” otherwise.</p>
 <span class="go">\left[\begin{matrix}x\\y\end{matrix}\right]</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">Matrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">]),</span> <span class="n">mat_str</span><span class="o">=</span><span class="s1">&#39;array&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">Matrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">]),</span> <span class="n">mat_str</span><span class="o">=</span><span class="s1">'array'</span><span class="p">))</span>
 <span class="go">\left[\begin{array}{c}x\\y\end{array}\right]</span>
 </pre></div>
 </div>
 <p>mat_delim: The delimiter to wrap around matrices. Can be one of “[”, “(“,
 or the empty string. Defaults to “[“.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">Matrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">]),</span> <span class="n">mat_delim</span><span class="o">=</span><span class="s1">&#39;(&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">Matrix</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">]),</span> <span class="n">mat_delim</span><span class="o">=</span><span class="s1">'('</span><span class="p">))</span>
 <span class="go">\left(\begin{matrix}x\\y\end{matrix}\right)</span>
 </pre></div>
 </div>
 <p>symbol_names: Dictionary of symbols and the custom strings they should be
 emitted as.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">symbol_names</span><span class="o">=</span><span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="s1">&#39;x_i&#39;</span><span class="p">}))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">,</span> <span class="n">symbol_names</span><span class="o">=</span><span class="p">{</span><span class="n">x</span><span class="p">:</span> <span class="s1">'x_i'</span><span class="p">}))</span>
 <span class="go">x_i^{2}</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">latex</span></code> also supports the builtin container types list, tuple, and
 dictionary.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">([</span><span class="mi">2</span><span class="o">/</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;inline&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">latex</span><span class="p">([</span><span class="mi">2</span><span class="o">/</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="s1">'inline'</span><span class="p">))</span>
 <span class="go">$\left [ 2 / x, \quad y\right ]$</span>
 </pre></div>
 </div>
@@ -931,7 +931,7 @@ dictionary.</p>
 </ul>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.mathml.MathMLPrinter.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_mathml'</span></span><a class="headerlink" href="#diofant.printing.mathml.MathMLPrinter.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_mathml'</span></span><a class="headerlink" href="#diofant.printing.mathml.MathMLPrinter.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -959,7 +959,7 @@ dictionary.</p>
 <span id="pythonprinter"></span><h2>PythonPrinter<a class="headerlink" href="#module-diofant.printing.python" title="Link to this heading"></a></h2>
 <p>This class implements Python printing. Usage:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">python</span><span class="p">(</span><span class="mi">5</span><span class="o">*</span><span class="n">x</span><span class="o">**</span><span class="mi">3</span> <span class="o">+</span> <span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
-<span class="go">x = Symbol(&#39;x&#39;)</span>
+<span class="go">x = Symbol('x')</span>
 <span class="go">e = 5*x**3 + sin(x)</span>
 </pre></div>
 </div>
@@ -974,7 +974,7 @@ dictionary.</p>
 <dd><p>Repr printer.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.repr.ReprPrinter.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_diofantrepr'</span></span><a class="headerlink" href="#diofant.printing.repr.ReprPrinter.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_diofantrepr'</span></span><a class="headerlink" href="#diofant.printing.repr.ReprPrinter.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -1007,7 +1007,7 @@ dictionary.</p>
 <dd><p>Str printer.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.str.StrPrinter.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_diofantstr'</span></span><a class="headerlink" href="#diofant.printing.str.StrPrinter.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_diofantstr'</span></span><a class="headerlink" href="#diofant.printing.str.StrPrinter.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1020,7 +1020,7 @@ dictionary.</p>
 order=’none’.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sstr</span><span class="p">(</span><span class="n">Eq</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-<span class="go">&#39;Eq(a + b, 0)&#39;</span>
+<span class="go">'Eq(a + b, 0)'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1037,10 +1037,10 @@ order=’none’.</p>
 preceded with a “^” character or by “__”. Each subscript is preceded
 by a “_” character.  The three return values are the actual name, a
 list with superscripts and a list with subscripts.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">split_super_sub</span><span class="p">(</span><span class="s1">&#39;a_x^1&#39;</span><span class="p">)</span>
-<span class="go">(&#39;a&#39;, [&#39;1&#39;], [&#39;x&#39;])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">split_super_sub</span><span class="p">(</span><span class="s1">&#39;var_sub1__sup_sub2&#39;</span><span class="p">)</span>
-<span class="go">(&#39;var&#39;, [&#39;sup&#39;], [&#39;sub1&#39;, &#39;sub2&#39;])</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">split_super_sub</span><span class="p">(</span><span class="s1">'a_x^1'</span><span class="p">)</span>
+<span class="go">('a', ['1'], ['x'])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">split_super_sub</span><span class="p">(</span><span class="s1">'var_sub1__sup_sub2'</span><span class="p">)</span>
+<span class="go">('var', ['sup'], ['sub1', 'sub2'])</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1056,7 +1056,7 @@ easily translated to C or Fortran.</p>
 <dd><p>The base class for code-printing subclasses.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="diofant.printing.codeprinter.CodePrinter.printmethod">
-<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/stdtypes.html#str" title="(in Python v3.14)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/constants.html#None" title="(in Python v3.14)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_diofantstr'</span></span><a class="headerlink" href="#diofant.printing.codeprinter.CodePrinter.printmethod" title="Link to this definition"></a></dt>
+<span class="sig-name descname"><span class="pre">printmethod</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'_diofantstr'</span></span><a class="headerlink" href="#diofant.printing.codeprinter.CodePrinter.printmethod" title="Link to this definition"></a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1194,7 +1194,7 @@ Baseline is baseline of bottom picture.</p>
 Returns string, baseline arguments for stringPict.
 Baseline is baseline of top picture</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">stringPict</span><span class="p">(</span><span class="s1">&#39;x+3&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">stringPict</span><span class="o">.</span><span class="n">LINE</span><span class="p">,</span> <span class="s1">&#39;3&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">stringPict</span><span class="p">(</span><span class="s1">'x+3'</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">stringPict</span><span class="o">.</span><span class="n">LINE</span><span class="p">,</span> <span class="s1">'3'</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">x+3</span>
 <span class="go">───</span>
 <span class="go"> 3</span>
@@ -1247,7 +1247,7 @@ on the terminal without being broken up.</p>
 Returns string, baseline arguments for stringPict.
 (Multiline) strings are allowed, and are given a baseline of 0.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">stringPict</span><span class="p">(</span><span class="s1">&#39;10&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">right</span><span class="p">(</span><span class="s1">&#39; + &#39;</span><span class="p">,</span> <span class="n">stringPict</span><span class="p">(</span><span class="s1">&#39;1</span><span class="se">\r</span><span class="s1">-</span><span class="se">\r</span><span class="s1">2&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">))[</span><span class="mi">0</span><span class="p">])</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">stringPict</span><span class="p">(</span><span class="s1">'10'</span><span class="p">)</span><span class="o">.</span><span class="n">right</span><span class="p">(</span><span class="s1">' + '</span><span class="p">,</span> <span class="n">stringPict</span><span class="p">(</span><span class="s1">'1</span><span class="se">\r</span><span class="s1">-</span><span class="se">\r</span><span class="s1">2'</span><span class="p">,</span> <span class="mi">1</span><span class="p">))[</span><span class="mi">0</span><span class="p">])</span>
 <span class="go">     1</span>
 <span class="go">10 + -</span>
 <span class="go">     2</span>
@@ -1311,8 +1311,8 @@ OPEN this is an open object: parenthesize if added, multiplied, or
 <dd><p>DOT description of a Diofant expression tree</p>
 <p>Options are</p>
 <p><code class="docutils literal notranslate"><span class="pre">styles</span></code>: Styles for different classes.  The default is:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[(Basic, {&#39;color&#39;: &#39;blue&#39;, &#39;shape&#39;: &#39;ellipse&#39;}),
-(Expr, {&#39;color&#39;: &#39;black&#39;})]``
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[(Basic, {'color': 'blue', 'shape': 'ellipse'}),
+(Expr, {'color': 'black'})]``
 </pre></div>
 </div>
 <dl class="simple">
@@ -1340,24 +1340,24 @@ are labeled <code class="docutils literal notranslate"><span class="pre">Symbol(
 <span class="go">digraph{</span>
 
 <span class="go"># Graph style</span>
-<span class="go">&quot;bgcolor&quot;=&quot;transparent&quot;</span>
-<span class="go">&quot;ordering&quot;=&quot;out&quot;</span>
-<span class="go">&quot;rankdir&quot;=&quot;TD&quot;</span>
+<span class="go">"bgcolor"="transparent"</span>
+<span class="go">"ordering"="out"</span>
+<span class="go">"rankdir"="TD"</span>
 
 <span class="go">#########</span>
 <span class="go"># Nodes #</span>
 <span class="go">#########</span>
 
-<span class="go">&quot;Add(Symbol(&#39;x&#39;), Integer(2))_()&quot; [&quot;color&quot;=&quot;black&quot;, &quot;label&quot;=&quot;Add&quot;, &quot;shape&quot;=&quot;ellipse&quot;];</span>
-<span class="go">&quot;Integer(2)_(0,)&quot; [&quot;color&quot;=&quot;black&quot;, &quot;label&quot;=&quot;2&quot;, &quot;shape&quot;=&quot;ellipse&quot;];</span>
-<span class="go">&quot;Symbol(&#39;x&#39;)_(1,)&quot; [&quot;color&quot;=&quot;black&quot;, &quot;label&quot;=&quot;x&quot;, &quot;shape&quot;=&quot;ellipse&quot;];</span>
+<span class="go">"Add(Symbol('x'), Integer(2))_()" ["color"="black", "label"="Add", "shape"="ellipse"];</span>
+<span class="go">"Integer(2)_(0,)" ["color"="black", "label"="2", "shape"="ellipse"];</span>
+<span class="go">"Symbol('x')_(1,)" ["color"="black", "label"="x", "shape"="ellipse"];</span>
 
 <span class="go">#########</span>
 <span class="go"># Edges #</span>
 <span class="go">#########</span>
 
-<span class="go">&quot;Add(Symbol(&#39;x&#39;), Integer(2))_()&quot; -&gt; &quot;Integer(2)_(0,)&quot;;</span>
-<span class="go">&quot;Add(Symbol(&#39;x&#39;), Integer(2))_()&quot; -&gt; &quot;Symbol(&#39;x&#39;)_(1,)&quot;;</span>
+<span class="go">"Add(Symbol('x'), Integer(2))_()" -&gt; "Integer(2)_(0,)";</span>
+<span class="go">"Add(Symbol('x'), Integer(2))_()" -&gt; "Symbol('x')_(1,)";</span>
 <span class="go">}</span>
 </pre></div>
 </div>

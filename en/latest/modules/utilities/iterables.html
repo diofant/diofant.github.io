@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Iterables &mdash; Diofant 0.16.0a3.dev98+ga94384d16 documentation</title>
+  <title>Iterables &mdash; Diofant 0.16.0a3.dev105+g8daaea417 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../../_static/favicon.ico"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=98204864"></script>
+      <script src="../../_static/documentation_options.js?v=06b5a8a7"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>window.MathJax = {"CommonHTML": {"linebreaks": {"automatic": true}}, "HTML-CSS": {"linebreaks": {"automatic": true}}, "SVG": {"linebreaks": {"automatic": true}}}</script>
@@ -225,15 +225,15 @@ value is None (which translates to ‘lex’).</p>
 </pre></div>
 </div>
 <p>Here are some examples of the key that is produced:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">default_sort_key</span><span class="p">(</span><span class="n">UndefinedFunction</span><span class="p">(</span><span class="s1">&#39;f&#39;</span><span class="p">))</span>
-<span class="go">((0, 0, &#39;UndefinedFunction&#39;), (1, (&#39;f&#39;,)), ((1, 0, &#39;Number&#39;),</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">default_sort_key</span><span class="p">(</span><span class="n">UndefinedFunction</span><span class="p">(</span><span class="s1">'f'</span><span class="p">))</span>
+<span class="go">((0, 0, 'UndefinedFunction'), (1, ('f',)), ((1, 0, 'Number'),</span>
 <span class="go">    (0, ()), (), 1), 1)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">default_sort_key</span><span class="p">(</span><span class="s1">&#39;1&#39;</span><span class="p">)</span>
-<span class="go">((0, 0, &#39;str&#39;), (1, (&#39;1&#39;,)), ((1, 0, &#39;Number&#39;), (0, ()), (), 1), 1)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">default_sort_key</span><span class="p">(</span><span class="s1">'1'</span><span class="p">)</span>
+<span class="go">((0, 0, 'str'), (1, ('1',)), ((1, 0, 'Number'), (0, ()), (), 1), 1)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">default_sort_key</span><span class="p">(</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
-<span class="go">((1, 0, &#39;Number&#39;), (0, ()), (), 1)</span>
+<span class="go">((1, 0, 'Number'), (0, ()), (), 1)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">default_sort_key</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="go">((1, 0, &#39;Number&#39;), (0, ()), (), 2)</span>
+<span class="go">((1, 0, 'Number'), (0, ()), (), 2)</span>
 </pre></div>
 </div>
 <p>While sort_key is a method only defined for Diofant objects,
@@ -265,18 +265,18 @@ sorting lists of expressions:</p>
 </div>
 <p>Since <code class="docutils literal notranslate"><span class="pre">a</span></code> has only 1 term, its value of sort_key is unaffected by
 <code class="docutils literal notranslate"><span class="pre">order</span></code>:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">sort_key</span><span class="p">()</span> <span class="o">==</span> <span class="n">a</span><span class="o">.</span><span class="n">sort_key</span><span class="p">(</span><span class="s1">&#39;rev-lex&#39;</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">sort_key</span><span class="p">()</span> <span class="o">==</span> <span class="n">a</span><span class="o">.</span><span class="n">sort_key</span><span class="p">(</span><span class="s1">'rev-lex'</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
 </div>
 <p>If <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> are combined then the key will differ because there
 are terms that can be ordered:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span><span class="o">.</span><span class="n">sort_key</span><span class="p">()</span> <span class="o">==</span> <span class="n">eq</span><span class="o">.</span><span class="n">sort_key</span><span class="p">(</span><span class="s1">&#39;rev-lex&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span><span class="o">.</span><span class="n">sort_key</span><span class="p">()</span> <span class="o">==</span> <span class="n">eq</span><span class="o">.</span><span class="n">sort_key</span><span class="p">(</span><span class="s1">'rev-lex'</span><span class="p">)</span>
 <span class="go">False</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span><span class="o">.</span><span class="n">as_ordered_terms</span><span class="p">()</span>
 <span class="go">[x, 1/x]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span><span class="o">.</span><span class="n">as_ordered_terms</span><span class="p">(</span><span class="s1">&#39;rev-lex&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">eq</span><span class="o">.</span><span class="n">as_ordered_terms</span><span class="p">(</span><span class="s1">'rev-lex'</span><span class="p">)</span>
 <span class="go">[1/x, x]</span>
 </pre></div>
 </div>
@@ -284,7 +284,7 @@ are terms that can be ordered:</p>
 value, they don’t sort differently when they appear separately in a list:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">default_sort_key</span><span class="p">)</span>
 <span class="go">[1/x, x]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="n">default_sort_key</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s1">&#39;rev-lex&#39;</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">args</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">i</span><span class="p">:</span> <span class="n">default_sort_key</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s1">'rev-lex'</span><span class="p">))</span>
 <span class="go">[1/x, x]</span>
 </pre></div>
 </div>
@@ -375,24 +375,24 @@ exclude multiple items, pass them as a tuple.</p>
 <p><a class="reference internal" href="#diofant.utilities.iterables.is_sequence" title="diofant.utilities.iterables.is_sequence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_sequence</span></code></a></p>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">things</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">],</span> <span class="p">(</span><span class="mi">1</span><span class="p">,),</span> <span class="p">{</span><span class="mi">1</span><span class="p">},</span> <span class="n">Tuple</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">j</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">things</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">],</span> <span class="p">(</span><span class="mi">1</span><span class="p">,),</span> <span class="p">{</span><span class="mi">1</span><span class="p">},</span> <span class="n">Tuple</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">j</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="p">{</span><span class="mi">1</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="s1">'1'</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">things</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">is_iterable</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="go">True &lt;... &#39;list&#39;&gt;</span>
-<span class="go">True &lt;... &#39;tuple&#39;&gt;</span>
-<span class="go">True &lt;... &#39;set&#39;&gt;</span>
-<span class="go">True &lt;class &#39;diofant.core.containers.Tuple&#39;&gt;</span>
-<span class="go">True &lt;... &#39;generator&#39;&gt;</span>
-<span class="go">False &lt;... &#39;dict&#39;&gt;</span>
-<span class="go">False &lt;... &#39;str&#39;&gt;</span>
-<span class="go">False &lt;... &#39;int&#39;&gt;</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">is_iterable</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="go">True &lt;... 'list'&gt;</span>
+<span class="go">True &lt;... 'tuple'&gt;</span>
+<span class="go">True &lt;... 'set'&gt;</span>
+<span class="go">True &lt;class 'diofant.core.containers.Tuple'&gt;</span>
+<span class="go">True &lt;... 'generator'&gt;</span>
+<span class="go">False &lt;... 'dict'&gt;</span>
+<span class="go">False &lt;... 'str'&gt;</span>
+<span class="go">False &lt;... 'int'&gt;</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">is_iterable</span><span class="p">({},</span> <span class="n">exclude</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">is_iterable</span><span class="p">({},</span> <span class="n">exclude</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">is_iterable</span><span class="p">(</span><span class="s1">&#39;no&#39;</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">is_iterable</span><span class="p">(</span><span class="s1">'no'</span><span class="p">,</span> <span class="n">exclude</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
 <span class="go">False</span>
 </pre></div>
 </div>
@@ -419,11 +419,11 @@ sequence.</p>
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">is_sequence</span><span class="p">(</span><span class="nb">set</span><span class="p">())</span>
 <span class="go">False</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">is_sequence</span><span class="p">(</span><span class="s1">&#39;abc&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">is_sequence</span><span class="p">(</span><span class="s1">'abc'</span><span class="p">)</span>
 <span class="go">False</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">is_sequence</span><span class="p">(</span><span class="s1">&#39;abc&#39;</span><span class="p">,</span> <span class="n">include</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">is_sequence</span><span class="p">(</span><span class="s1">'abc'</span><span class="p">,</span> <span class="n">include</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">generator</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s1">&#39;abc&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">generator</span> <span class="o">=</span> <span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s1">'abc'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">is_sequence</span><span class="p">(</span><span class="n">generator</span><span class="p">)</span>
 <span class="go">False</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">is_sequence</span><span class="p">(</span><span class="n">generator</span><span class="p">,</span> <span class="n">include</span><span class="o">=</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">GeneratorType</span><span class="p">))</span>
@@ -451,10 +451,10 @@ passed and the calculation of the smallest element will be omitted.</p>
 <span class="go">(0, 1, 2)</span>
 </pre></div>
 </div>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">minlex</span><span class="p">(</span><span class="s1">&#39;11010011000&#39;</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="go">&#39;00011010011&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">minlex</span><span class="p">(</span><span class="s1">&#39;11010011000&#39;</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="go">&#39;00011001011&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">minlex</span><span class="p">(</span><span class="s1">'11010011000'</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">'00011010011'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">minlex</span><span class="p">(</span><span class="s1">'11010011000'</span><span class="p">,</span> <span class="n">directed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">'00011001011'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -465,8 +465,8 @@ passed and the calculation of the smallest element will be omitted.</p>
 <dd><p>Return the hashable sequence in multiset form with values being the
 multiplicity of the item in the sequence.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">multiset</span><span class="p">(</span><span class="s1">&#39;mississippi&#39;</span><span class="p">)</span>
-<span class="go">{&#39;i&#39;: 4, &#39;m&#39;: 1, &#39;p&#39;: 2, &#39;s&#39;: 4}</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">multiset</span><span class="p">(</span><span class="s1">'mississippi'</span><span class="p">)</span>
+<span class="go">{'i': 4, 'm': 1, 'p': 2, 's': 4}</span>
 </pre></div>
 </div>
 <div class="admonition seealso">
@@ -481,8 +481,8 @@ multiplicity of the item in the sequence.</p>
 <dd><p>Return the unique combinations of size <code class="docutils literal notranslate"><span class="pre">n</span></code> from multiset <code class="docutils literal notranslate"><span class="pre">m</span></code>.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">multiset_combinations</span><span class="p">(</span><span class="s1">&#39;baby&#39;</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
-<span class="go">[&#39;abb&#39;, &#39;aby&#39;, &#39;bby&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">multiset_combinations</span><span class="p">(</span><span class="s1">'baby'</span><span class="p">,</span> <span class="mi">3</span><span class="p">)]</span>
+<span class="go">['abb', 'aby', 'bby']</span>
 </pre></div>
 </div>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">s</span><span class="p">):</span>
@@ -492,8 +492,8 @@ multiplicity of the item in the sequence.</p>
 <p>The number of combinations depends on the number of letters; the
 number of unique combinations depends on how the letters are
 repeated.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s1</span> <span class="o">=</span> <span class="s1">&#39;abracadabra&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">s2</span> <span class="o">=</span> <span class="s1">&#39;banana tree&#39;</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">s1</span> <span class="o">=</span> <span class="s1">'abracadabra'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">s2</span> <span class="o">=</span> <span class="s1">'banana tree'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">count</span><span class="p">(</span><span class="n">combinations</span><span class="p">,</span> <span class="n">s1</span><span class="p">),</span> <span class="n">count</span><span class="p">(</span><span class="n">multiset_combinations</span><span class="p">,</span> <span class="n">s1</span><span class="p">)</span>
 <span class="go">(165, 23)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">count</span><span class="p">(</span><span class="n">combinations</span><span class="p">,</span> <span class="n">s2</span><span class="p">),</span> <span class="n">count</span><span class="p">(</span><span class="n">multiset_combinations</span><span class="p">,</span> <span class="n">s2</span><span class="p">)</span>
@@ -576,11 +576,11 @@ the <code class="docutils literal notranslate"><span class="pre">nT</span></code
 <span class="sig-prename descclassname"><span class="pre">diofant.utilities.iterables.</span></span><span class="sig-name descname"><span class="pre">multiset_permutations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">m</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/diofant/diofant/blob/master/diofant/utilities/iterables.py#L487-L530"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diofant.utilities.iterables.multiset_permutations" title="Link to this definition"></a></dt>
 <dd><p>Return the unique permutations of multiset <code class="docutils literal notranslate"><span class="pre">m</span></code>.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">multiset_permutations</span><span class="p">(</span><span class="s1">&#39;aab&#39;</span><span class="p">)]</span>
-<span class="go">[&#39;aab&#39;, &#39;aba&#39;, &#39;baa&#39;]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">factorial</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="s1">&#39;banana&#39;</span><span class="p">))</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="s1">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">multiset_permutations</span><span class="p">(</span><span class="s1">'aab'</span><span class="p">)]</span>
+<span class="go">['aab', 'aba', 'baa']</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">factorial</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="s1">'banana'</span><span class="p">))</span>
 <span class="go">720</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">multiset_permutations</span><span class="p">(</span><span class="s1">&#39;banana&#39;</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">multiset_permutations</span><span class="p">(</span><span class="s1">'banana'</span><span class="p">)))</span>
 <span class="go">60</span>
 </pre></div>
 </div>

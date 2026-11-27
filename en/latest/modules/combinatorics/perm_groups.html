@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Permutation Groups &mdash; Diofant 0.16.0a3.dev98+ga94384d16 documentation</title>
+  <title>Permutation Groups &mdash; Diofant 0.16.0a3.dev105+g8daaea417 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
@@ -16,7 +16,7 @@
     <link rel="shortcut icon" href="../../_static/favicon.ico"/>
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=98204864"></script>
+      <script src="../../_static/documentation_options.js?v=06b5a8a7"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script>window.MathJax = {"CommonHTML": {"linebreaks": {"automatic": true}}, "HTML-CSS": {"linebreaks": {"automatic": true}}, "SVG": {"linebreaks": {"automatic": true}}}</script>
@@ -155,7 +155,7 @@ given there, but here is a simple demonstration:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Permutation</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">Permutation</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">PermutationGroup</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">Polyhedron</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s1">&#39;ABC&#39;</span><span class="p">),</span> <span class="n">pgroup</span><span class="o">=</span><span class="n">G</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">Polyhedron</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s1">'ABC'</span><span class="p">),</span> <span class="n">pgroup</span><span class="o">=</span><span class="n">G</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">P</span><span class="o">.</span><span class="n">corners</span>
 <span class="go">(A, B, C)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">P</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># apply permutation 0</span>
@@ -169,8 +169,8 @@ given there, but here is a simple demonstration:</p>
 <p>Or one can make a permutation as a product of selected permutations
 and apply them to an iterable directly:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P10</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">make_perm</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">P10</span><span class="p">(</span><span class="s1">&#39;ABC&#39;</span><span class="p">)</span>
-<span class="go">[&#39;C&#39;, &#39;A&#39;, &#39;B&#39;]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">P10</span><span class="p">(</span><span class="s1">'ABC'</span><span class="p">)</span>
+<span class="go">['C', 'A', 'B']</span>
 </pre></div>
 </div>
 <div class="admonition seealso">
@@ -783,8 +783,8 @@ a list</p>
 <span class="sig-name descname"><span class="pre">generate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'coset'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">af</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/diofant/diofant/blob/master/diofant/combinatorics/perm_groups.py#L1139-L1188"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#diofant.combinatorics.perm_groups.PermutationGroup.generate" title="Link to this definition"></a></dt>
 <dd><p>Return iterator to generate the elements of the group</p>
 <p>Iteration is done with one of these methods:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">method</span><span class="o">=</span><span class="s1">&#39;coset&#39;</span>  <span class="n">using</span> <span class="n">the</span> <span class="n">Schreier</span><span class="o">-</span><span class="n">Sims</span> <span class="n">coset</span> <span class="n">representation</span>
-<span class="n">method</span><span class="o">=</span><span class="s1">&#39;dimino&#39;</span> <span class="n">using</span> <span class="n">the</span> <span class="n">Dimino</span> <span class="n">method</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">method</span><span class="o">=</span><span class="s1">'coset'</span>  <span class="n">using</span> <span class="n">the</span> <span class="n">Schreier</span><span class="o">-</span><span class="n">Sims</span> <span class="n">coset</span> <span class="n">representation</span>
+<span class="n">method</span><span class="o">=</span><span class="s1">'dimino'</span> <span class="n">using</span> <span class="n">the</span> <span class="n">Dimino</span> <span class="n">method</span>
 </pre></div>
 </div>
 <p>If af = True it yields the array form of the permutations</p>
@@ -1281,7 +1281,7 @@ tuple under the group action ( i.e., g((1,2,3)) = (g(1), g(2), g(3)) )
 <span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">PermutationGroup</span><span class="p">([</span><span class="n">a</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">G</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="go">{0, 1, 2}</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span><span class="o">.</span><span class="n">orbit</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="s1">&#39;union&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span><span class="o">.</span><span class="n">orbit</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="s1">'union'</span><span class="p">)</span>
 <span class="go">{0, 1, 2, 3, 4, 5, 6}</span>
 </pre></div>
 </div>
